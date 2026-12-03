@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name | Freelance Web Designer in Melbourne</title>
+<title>Inexpensive Web Designers | Affordable Websites in Melbourne</title>
 <meta name="description" content="Freelance web designer in Melbourne building fast, good-looking websites that turn visitors into customers. Salons, builders, tradies and local businesses.">
-<meta property="og:title" content="Your Name | Freelance Web Designer in Melbourne">
+<meta property="og:title" content="Inexpensive Web Designers | Affordable Websites in Melbourne">
+<meta property="og:image" content="icon-512.png">
 <meta property="og:description" content="Websites for local businesses that look sharp, load fast and bring in enquiries.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14110f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -40,8 +45,9 @@ h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:16px}
 /* nav */
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(20,17,15,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem}
-.logo span{color:var(--accent)}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px;line-height:1.05}
+.logo .word span{color:var(--accent);display:block}
+.logo .mark{flex:none}
 .links{display:flex;gap:28px;align-items:center;font-size:.95rem;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
@@ -136,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <header>
   <nav class="wrap">
-    <a href="#top" class="logo">Your<span>Name</span></a>
+    <a href="#top" class="logo" aria-label="Inexpensive Web Designers home"><svg class="mark" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><rect x="9" y="13" width="46" height="38" rx="7" fill="#14110f"/><circle cx="16" cy="20" r="2" fill="#ff7a45"/><circle cx="22" cy="20" r="2" fill="#ffb26b"/><circle cx="28" cy="20" r="2" fill="#f4efe9"/><g fill="none" stroke="#f4efe9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 35v10"/><path d="M27 34l4 11 5-9 5 9 4-11" stroke="#ff9a63"/></g><circle cx="19" cy="29.2" r="2.4" fill="#f4efe9"/></svg><span class="word">Inexpensive <span>Web Designers</span></span></a>
     <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
     <div class="links" onclick="this.classList.remove('open')">
       <a href="#services">Services</a>
@@ -257,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap split">
     <div>
       <p class="eyebrow">About me</p>
-      <h2>Hi, I'm Your Name</h2>
+      <h2>Meet Inexpensive Web Designers</h2>
       <p class="lead" style="margin-bottom:16px">I'm a freelance web designer who helps small businesses look professional online. I focus on clean design, clear messaging and making it effortless for customers to contact you.</p>
       <p class="lead">When you work with me, you deal directly with the person building your site, from the first idea to the final launch.</p>
     </div>
@@ -276,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="eyebrow">Contact</p>
       <h2>Let's build your website</h2>
       <p class="lead" style="margin-bottom:24px">Tell me a little about your business and I'll reply with ideas and a free, no-obligation quote.</p>
-      <p>📧 <a href="mailto:you@example.com">you@example.com</a></p>
+      <p>📧 <a href="mailto:inexpensivewebdesigners@gmail.com">inexpensivewebdesigners@gmail.com</a></p>
       <p>📞 <a href="tel:+61400000000">+61 400 000 000</a></p>
       <p>📍 Melbourne, Victoria, Australia</p>
       <p>🔗 <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -299,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Your Name. Web design, Melbourne.</span>
+    <span>© <span id="yr"></span> Inexpensive Web Designers. Web design, Melbourne.</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -319,7 +325,7 @@ document.getElementById('form').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nProject: ${f.get('type')}\n\n${f.get('msg')}`;
-  location.href = 'mailto:you@example.com?subject=' + encodeURIComponent('Website enquiry from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+  location.href = 'mailto:inexpensivewebdesigners@gmail.com?subject=' + encodeURIComponent('Website enquiry from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
 });
 </script>
 </body>

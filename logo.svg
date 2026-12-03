@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="520" height="96">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/>
+      <stop offset="1" stop-color="#ffb26b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 8) scale(1.25)">
+    <rect width="64" height="64" rx="15" fill="url(#g)"/>
+    <rect x="9" y="13" width="46" height="38" rx="7" fill="#14110f"/>
+    <circle cx="16" cy="20" r="2" fill="#ff7a45"/>
+    <circle cx="22" cy="20" r="2" fill="#ffb26b"/>
+    <circle cx="28" cy="20" r="2" fill="#f4efe9"/>
+    <g fill="none" stroke="#f4efe9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 35v10"/>
+      <path d="M27 34l4 11 5-9 5 9 4-11" stroke="#ff9a63"/>
+    </g>
+    <circle cx="19" cy="29.2" r="2.4" fill="#f4efe9"/>
+  </g>
+  <text x="98" y="46" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#14110f" letter-spacing="-0.5">Inexpensive</text>
+  <text x="98" y="80" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#ff7a45" letter-spacing="-0.5">Web Designers</text>
+</svg>
