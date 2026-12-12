@@ -84,12 +84,14 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .bar i{width:9px;height:9px;border-radius:50%;background:#3a322b}
 .mock{height:calc(100% - 30px);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .mock h4{font-family:Fraunces,serif;font-size:clamp(1.1rem,2.4vw,1.7rem);line-height:1.15}
-.mock p{font-size:.8rem;opacity:.8}
+.project .mock p{font-size:.8rem;opacity:.85;color:inherit;margin:0}
 .mock .pill{align-self:flex-start;padding:7px 16px;border-radius:99px;font-size:.72rem;font-weight:600}
 .mock.salon{background:linear-gradient(135deg,#fbeee8,#f3d6cc);color:#4a2a25}
 .mock.salon .pill{background:#b8665a;color:#fff}
 .mock.build{background:linear-gradient(135deg,#16191c,#2a3037);color:#f2f2f2}
 .mock.build .pill{background:#e0a458;color:#16191c}
+.mock.home{background:linear-gradient(135deg,#eef1ea,#d5ddcf);color:#24301f}
+.mock.home .pill{background:#4f6b45;color:#fff}
 .shot img.real{position:absolute;inset:30px 0 0 0;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:top}
 .tag{display:inline-block;font-size:.75rem;color:var(--accent);border:1px solid rgba(255,122,69,.35);padding:4px 12px;border-radius:99px;margin:0 6px 8px 0}
 .project h3{font-size:1.8rem;margin:10px 0 12px}
@@ -192,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>Recent projects</h2>
-    <p class="lead">Two local businesses, two very different audiences, one goal: make it easy for customers to get in touch.</p>
+    <p class="lead">Three local businesses, three different audiences, one goal: make it easy for customers to get in touch.</p>
 
     <div class="projects">
       <article class="project reveal">
@@ -239,7 +241,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
             <li>SEO-ready titles and descriptions for local search</li>
             <li>Built to turn visitors into enquiries</li>
           </ul>
-          <a class="link" href="https://arcview-homes.preview.emergentagent.com/" target="_blank" rel="noopener">Visit live site ↗</a>
+          <a class="link" href="https://arcview-homes.emergent.host/" target="_blank" rel="noopener">Visit live site ↗</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="shot">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock home">
+            <h4>Custom homes, rebuilds and renovations</h4>
+            <p>Custom Homes · Rebuilds · Renovations</p>
+            <span class="pill">Get in touch</span>
+          </div>
+          <img class="real" src="images/vevo.jpg" alt="Vevo Homes website screenshot" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
+          <span class="tag">Construction</span><span class="tag">Homes &amp; Renovations</span>
+          <h3>Vevo Homes</h3>
+          <p>A home builder offering custom homes, rebuilds and renovations needed a clear, professional website that explains what they do and makes it easy for homeowners to get in touch.</p>
+          <ul>
+            <li>Clear service pages for custom homes, rebuilds and renovations</li>
+            <li>Mobile-friendly layout that works on any device</li>
+            <li>Prominent calls to action to turn visitors into enquiries</li>
+            <li>Fast, lightweight build hosted on Vercel</li>
+          </ul>
+          <a class="link" href="https://vevo-homes.vercel.app/index.html" target="_blank" rel="noopener">Visit live site ↗</a>
         </div>
       </article>
     </div>
@@ -284,7 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="lead" style="margin-bottom:24px">Tell me a little about your business and I'll reply with ideas and a free, no-obligation quote.</p>
       <p>📧 <a href="mailto:inexpensivewebdesigners@gmail.com">inexpensivewebdesigners@gmail.com</a></p>
       <p>📍 Melbourne, Victoria, Australia</p>
-      <p>🔗 <a href="https://www.instagram.com/inexpensivewebdesigners" target="_blank" rel="noopener">Instagram</a></p>
+      <p>🔗 <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
     <form id="form">
       <input name="name" placeholder="Your name" required>
