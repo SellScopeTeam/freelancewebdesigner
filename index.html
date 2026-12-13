@@ -123,6 +123,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);border-c
 textarea{min-height:130px;resize:vertical}
 .info a{color:var(--accent)}
 .info p{margin-bottom:10px}
+#form-status{min-height:1.4em;font-size:.95rem;margin:0}
+#form-status.ok{color:#4ade80}
+#form-status.err{color:#ff9a63}
 footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -322,7 +325,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <option>Something else</option>
       </select>
       <textarea name="msg" placeholder="Tell me about your business and what you need" required></textarea>
-      <button class="btn primary" type="submit">Send message →</button>
+      <input type="hidden" name="subject" value="New website enquiry from your portfolio">
+      <input type="hidden" name="from_name" value="Inexpensive Web Designers website">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button class="btn primary" type="submit" id="send">Send message →</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -344,13 +351,41 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold: .12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Contact form: opens the visitor's email app, pre-filled.
-// To receive messages without an email app, swap this for Formspree (see README).
-document.getElementById('form').addEventListener('submit', e => {
+// Contact form (Web3Forms). Paste your Web3Forms access key below (it is safe to be public).
+const ACCESS_KEY = '67f2678f-a2f3-41d6-acc5-30c559b373a4';
+
+document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nProject: ${f.get('type')}\n\n${f.get('msg')}`;
-  location.href = 'mailto:inexpensivewebdesigners@gmail.com?subject=' + encodeURIComponent('Website enquiry from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+  const form = e.target, status = document.getElementById('form-status'), btn = document.getElementById('send');
+  const f = new FormData(form);
+
+  // Fallback until the access key is added: open the visitor's email app
+  if (ACCESS_KEY.includes('PASTE_YOUR')) {
+    const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nProject: ${f.get('type')}\n\n${f.get('msg')}`;
+    location.href = 'mailto:inexpensivewebdesigners@gmail.com?subject=' + encodeURIComponent('Website enquiry from ' + f.get('name')) + '&body=' + encodeURIComponent(body);
+    return;
+  }
+
+  f.append('access_key', ACCESS_KEY);
+  btn.disabled = true; btn.textContent = 'Sending…';
+  status.className = ''; status.textContent = '';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(f))
+    });
+    const data = await res.json();
+    if (!res.ok || data.success === false) throw new Error(data.message || 'bad response');
+    form.reset();
+    status.className = 'ok';
+    status.textContent = "Thanks! Your message has been sent. I'll get back to you soon.";
+  } catch (err) {
+    status.className = 'err';
+    status.textContent = 'Sorry, that did not send. Please email inexpensivewebdesigners@gmail.com directly.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Send message →';
+  }
 });
 </script>
 </body>
