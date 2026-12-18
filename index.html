@@ -92,6 +92,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .mock.build .pill{background:#e0a458;color:#16191c}
 .mock.home{background:linear-gradient(135deg,#eef1ea,#d5ddcf);color:#24301f}
 .mock.home .pill{background:#4f6b45;color:#fff}
+.mock.tech{background:linear-gradient(135deg,#0f1226,#232a5c);color:#eef0ff}
+.mock.tech .pill{background:#7c8cff;color:#0f1226}
 .shot img.real{position:absolute;inset:30px 0 0 0;width:100%;height:calc(100% - 30px);object-fit:cover;object-position:top}
 .tag{display:inline-block;font-size:.75rem;color:var(--accent);border:1px solid rgba(255,122,69,.35);padding:4px 12px;border-radius:99px;margin:0 6px 8px 0}
 .project h3{font-size:1.8rem;margin:10px 0 12px}
@@ -197,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>Recent projects</h2>
-    <p class="lead">Three local businesses, three different audiences, one goal: make it easy for customers to get in touch.</p>
+    <p class="lead">Four businesses, four different audiences, one goal: turn visitors into customers.</p>
 
     <div class="projects">
       <article class="project reveal">
@@ -271,6 +273,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <a class="link" href="https://vevo-homes.vercel.app/index.html" target="_blank" rel="noopener">Visit live site ↗</a>
         </div>
       </article>
+
+      <article class="project reveal">
+        <div class="shot">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mock tech">
+            <h4>Find products that are selling before your competitors do</h4>
+            <p>Product research · Ad lookup · AI listings</p>
+            <span class="pill">Start free</span>
+          </div>
+          <img class="real" src="images/trendbase.jpg" alt="Trendbase website screenshot" loading="lazy" onerror="this.remove()">
+        </div>
+        <div>
+          <span class="tag">E-commerce</span><span class="tag">Software / SaaS</span>
+          <h3>Trendbase</h3>
+          <p>A product and ad research tool for online sellers needed a website that explains what it does quickly and turns visitors into free sign-ups.</p>
+          <ul>
+            <li>Benefit-led hero with a clear "start free" call to action</li>
+            <li>Feature grid explaining product research, ad lookup and AI tools</li>
+            <li>Simple three-tier pricing section that is easy to compare</li>
+            <li>Trust section and a live-style product feed to build confidence</li>
+          </ul>
+          <a class="link" href="https://gettrendbase.com/" target="_blank" rel="noopener">Visit live site ↗</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -313,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p class="lead" style="margin-bottom:24px">Tell me a little about your business and I'll reply with ideas and a free, no-obligation quote.</p>
       <p>📧 <a href="mailto:inexpensivewebdesigners@gmail.com">inexpensivewebdesigners@gmail.com</a></p>
       <p>📍 Melbourne, Victoria, Australia</p>
-      <p>🔗 <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a></p>
+      <p>🔗 <a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
     <form id="form">
       <input name="name" placeholder="Your name" required>
@@ -352,7 +378,7 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Contact form (Web3Forms). Paste your Web3Forms access key below (it is safe to be public).
-const ACCESS_KEY = '67f2678f-a2f3-41d6-acc5-30c559b373a4';
+const ACCESS_KEY = 'PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE';
 
 document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
